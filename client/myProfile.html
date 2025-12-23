@@ -1,0 +1,173 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/imgs/save-money.png" type="image/x-icon">
+    <link rel="stylesheet" href="../styles/client/style.css">
+    <title>PondoOne - My Profile</title>
+</head>
+<body>
+    <label> <!-- USE LABEL TO MAKE THE HAMBURGER WORK -->
+        <input class="toggleInput" type="checkbox">
+        <div class="toggleNav">
+            <span class="topLine common"></span>
+            <span class="middleLine common"></span>
+            <span class="bottomLine common"></span>
+        </div>
+        <div class="slideNav">
+            <div class="logoContainer">
+                <img src="../assets/imgs/logo.png" alt="logo">
+            </div>
+            <div class="navLinks">
+                <ul id="topNav">
+                    <li id="home"><a href="../client/home.html"><img src="../assets/imgs/home.png" alt="reload">Home</a></li>
+                    <li id="browsePlan"><a href="../client/browsePlan.html"><img src="../assets/imgs/list.png" alt="reload">Browse Plans</a></li>
+                    <li id="myPlan"><a href="../client/myPlan.html"><img src="../assets/imgs/list.png" alt="reload">My Plans</a></li>
+                </ul>
+                <ul id="bottomNav">
+                    <li id="myProfile" class="active"><a href="../client/myProfile.html"><img src="../assets/imgs/user.png" alt="error">My Profile</a></li>
+                    <li id="signout"><a href="#signoutPopupContainer"><img src="../assets/imgs/logout.png" alt="error">Signout</a></li>
+                </ul>
+            </div>
+        </div>
+    </label>
+    
+    <main>
+        <h1><img src="../assets/imgs/user(1).png" alt="error">MY PROFILE</h1>
+        <div class="myProfileContainer">
+            <section class="myprofileCardContainer">
+                <div class="myprofileCardContent">
+                    <img src="../assets/imgs/clientProfile.png" alt="Client Profile" class="profilePic">
+                    <h2>Johnrel Malbino</h2>
+                    <p>Paluwagan Member | Active Contributor</p>
+                    <div class="socialLinks">
+                        <a href="#" target="_blank"><img src="../assets/imgs/socials/messenger.png" alt="messenger"></a>
+                        <a href="#" target="_blank"><img src="../assets/imgs/socials/mail.png" alt="mail"></i></a>
+                    </div>
+                        <a class="editProfile" href="#">Edit Profile</a>
+                </div>
+                <nav class="myprofileCardNav">
+                    <h3>Client Dashboard</h3>
+                    <ul>
+                        <li><a href="#profileOverview"><img src="../assets/imgs/user.png" alt="reload">Profile Overview</a></li>
+                        <li><a href="#currentPlan"><img src="../assets/imgs/piggy-bank.png" alt="reload">Current Plan</a></li>
+                        <li><a href="#contributionHistory"><img src="../assets/imgs/money-check.png" alt="reload">Contribution History</a></li>
+                        <li><a href="#completedCycles"><img src="../assets/imgs/checked.png" alt="reload">Completed Cycles</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+            <section class="myProfileContent">
+                <div id="myCurrentPlan" class="myProfileSection">
+                    <h2>Current Paluwagan Plan</h2>
+                    <p>View the full details of your active paluwagan plan below.</p>
+                    <a href="#" class="vewPlanBtn">View My Plan</a>
+
+                    <div class="myUpcomingContribution">
+                        <h3>Next Payment Due</h3>
+                        <p>₱ 1,000.00</p>
+                        <p class="dueDate">Due Date: June 15, 2025</p>
+                        <p class="dueDate">Plan ID: PAL-2025-001</p>
+                    </div>
+                    <a href="#myContributionHistoryModalContainer" class="viewContributionHistory">View Contribution History</a>
+                </div>
+
+                <div id="myContributionHistoryModalContainer" class="myContributionHistoryModal">
+                    <div class="myContributionHistoryModalContent">
+                        <a href="#" class="close">×</a>
+                        <h2>Contribution Schedule</h2>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="thPlanId">PLAN ID</th>
+                                    <th class="thAmount">AMOUNT</th>
+                                    <th class="thDate">DATE</th>
+                                    <th class="thMethod">METHOD</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="4"><hr></td>
+                                </tr>
+                                <tr>
+                                    <td class="tdTurn">PAL-2025-121</td>
+                                    <td class="tdDate">₱ 1,000</td>
+                                    <td class="tdAmount">Jan 15, 2025</td>
+                                    <td class="tdAmount">GCash</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="myCompletedCycles" class="myProfileSection">
+                <h2>Completed Cycles</h2>
+                    <div class="myCompletedCyclesGrid">
+                        <div class="myCompletedCyclesCard">
+                            <h3>₱5,000 – Savings</h3>
+                            <p><strong>Duration:</strong> Jan 2023 – Jun 2023</p>
+                            <p class="payoutAmount">₱5,000.00</p>
+                            <p class="status">Completed</p>
+                        </div>
+                        <div class="myCompletedCyclesCard">
+                            <h3>Batch 1 - 2025</h3>
+                            <p><strong>Duration:</strong> Jul 2023 – Feb 2024</p>
+                            <p class="payoutAmount">₱8,000.00</p>
+                            <p class="status">Completed</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="signoutPopupContainer">
+        <div id="signoutPopupContent">
+            <h2><img src="../assets/imgs/delete_colored.png" alt="reload">Signout?</h2>
+            <p>Are you sure you want to signout?</p>
+            <center>
+            <a href="#" id="cancelSignoutBtn">Cancel</a>
+            <a href="#" id="confirmSignoutBtn">Signout</a>
+            </center>
+        </div>
+    </div>
+
+    <footer>
+        <div id="footerContainer">
+            <div class="logoContainer">
+                <img src="../assets/imgs/logo.png" alt="reload">
+                <p>Your Trusted Online Paluwagan Website</p>
+            </div>
+            <div class="linksContainer">
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Help</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Rules & Regulations</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="socialsContainer">
+                <a href="#"><img src="../assets/imgs/socials/facebook.png" alt="reload"></a>
+                <a href="#"><img src="../assets/imgs/socials/twitter.png" alt="reload"></a>
+                <a href="#"><img src="../assets/imgs/socials/instagram.png" alt="reload"></a>
+                <a href="#"><img src="../assets/imgs/socials/youtube.png" alt="reload"></a>
+                <a href="#"><img src="../assets/imgs/socials/tiktok.png" alt="reload"></a>
+            </div>
+            <div class="contactUs">
+                <p class="contactTitle">Contact Us</p>
+                <p class="contactSubtitle">Have questions? Reach out to us!</p>
+                <p>Email: <a style="color: rgb(180, 100, 255); text-decoration: none; cursor: pointer;" href="#">admin.pondoone@gmail.com</a></p>
+                <p>Smart: 09659338194</p>
+                <p>Globe: 09331240123</p>
+            </div>
+            <div class="rightsReserved">
+                <p>&copy; 2025 PondoOne. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,710 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: default;
+}
+
+/* Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #333;
+}
+
+body::-webkit-scrollbar-thumb {
+    background-color: rgb(214, 203, 203);
+    border-radius: 10px;
+    border: 2px solid #333;
+}
+
+/*HEADER NAV*/
+
+.header {
+    background-color: #333;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    flex-wrap: wrap;
+}
+
+.header .logo img {
+    width: 180px;
+    height: auto;
+}
+
+.header nav {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.header .navList {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 19px;
+    align-items: center;
+}
+
+.header .navLink {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+    white-space: nowrap;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 13px;
+    color: #ffeeee;
+    box-shadow: none;
+}
+
+.header .navLink:hover {
+    color: #2563eb;
+}
+
+.header .navLink.admin {
+    padding: 10px 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+    background-color: #10b981;
+    color: #ffffff;
+}
+
+.header .navLink.admin:hover {
+    background-color: #059669;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+}
+
+.header .navLink.client {
+    padding: 10px 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+    background-color: #3b82f6;
+    color: #ffffff;
+}
+
+.header .navLink.client:hover {
+    background-color: #2563eb;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-wrap: nowrap;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+    }
+
+    .header nav {
+        flex-grow: 1;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .header .navList {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .header .navList li:nth-child(1),
+    .header .navList li:nth-child(2),
+    .header .navList li:nth-child(3),
+    .header .navList li:nth-child(4),
+    .header .navList li:nth-child(5) {
+        display: none;
+    }
+
+    .header .logo img {
+        width: 140px;
+    }
+
+    .header .navLink {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .header .navLink.admin,
+    .header .navLink.client {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+}
+
+/*HERO SECTION*/
+
+.heroSection {
+    margin-top: 100px;
+    background: linear-gradient(to bottom right, #3b82f6, #6366f1, #8b5cf6);
+    color: #ffffff;
+    padding: 100px 24px;
+    text-align: center;
+    overflow: hidden;
+    border-radius: 48px;
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+}
+
+.heroContent {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+.heroContent h1 span:nth-of-type(1) {
+    color: #58b8fd;
+}
+
+.heroContent h1 span:nth-of-type(2) {
+    color: #73c975;
+}
+
+.heroTitle {
+    font-size: 56px;
+    font-weight: 800;
+    margin-bottom: 28px;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.heroDescription {
+    font-size: 22px;
+    margin-bottom: 50px;
+    opacity: 0.85;
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.heroButton {
+    margin: auto;
+    background-color: #ffffff;
+    color: #2563eb;
+    padding: 22px 45px;
+    border-radius: 99px;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease-in-out;
+        border-bottom: 5px solid #1d4ed8;
+    text-decoration: none;
+}
+
+.heroButton:hover {
+    background-color: #73c975;
+    color: white;
+    transform: scale(1.05);
+    border-bottom-color: #1e3a8a;
+}
+
+/*COMMON SECTION*/
+
+.sectionCommon {
+    padding: 80px 24px;
+    text-align: center;
+    border-radius: 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 60px;
+    margin-bottom: 60px;
+    max-width: 1200px;
+}
+
+.sectionCommon h2 {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 64px;
+    color: #1f2937;
+    line-height: 1.2;
+}
+
+/*COMMON SECTION*/
+
+.featuresSection {
+    background-color: #ffffff;
+}
+
+.featuresGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 48px;
+}
+
+.featureCard {
+    flex: 1;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #c7d2fe;
+    background-color: #eef2ff;
+    transform: translateY(0);
+    transition: all 0.3s ease-in-out;
+    max-width: 380px;
+}
+
+.featureCard:hover {
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-10px);
+}
+
+.featureCard img {
+    margin: 0 auto 29px auto;
+    width: 90px;
+    height: 90px;
+}
+
+.featureCard h3 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 19px;
+    color: #2563eb;
+}
+
+.featureCard p {
+    color: #4b5563;
+    font-size: 18px;
+}
+
+/*HOW IIT WORKS SECTION*/
+
+.howItWorksSection {
+    background-color: none !important;
+    box-shadow: none !important;
+}
+
+.stepsGrid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 48px;
+}
+
+.stepCard {
+    flex: 1 1 280px;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 350px;
+}
+
+.stepNumberCircle {
+    width: 85px;
+    height: 85px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 29px;
+    font-size: 56px;
+    font-weight: 700;
+    border-width: 4px;
+}
+
+.stepCard {
+    flex: 1 1 280px;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #c7d2fe;
+    background-color: #eef2ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 350px;
+}
+
+.stepNumberCircle {
+    width: 85px;
+    height: 85px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 29px;
+    font-size: 56px;
+    font-weight: 700;
+    background-color: #dbeafe;
+    color: #2563eb;
+    border: 4px solid #93c5fd;
+}
+
+.stepCard h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #2563eb;
+}
+
+.stepCard h3 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #374151;
+}
+
+.stepCard p {
+    color: #4b5563;
+    font-size: 18px;
+}
+
+/*FAQ SECTION*/
+
+.faqSection {
+    background-color: none !important;
+    box-shadow: none !important;
+}
+
+.faqItemsContainer {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.faqItem {
+    background-color: #f9fafb;
+    padding: 0 29px;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+    transition: 0.3s ease-in-out;
+}
+
+.faqItem[open] {
+    padding-top: 29px;
+    padding-bottom: 29px;
+}
+
+.faqQuestion {
+    font-size: 20px;
+    margin: 0;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    padding: 10px;
+}
+
+.faqQuestion .plus {
+    color: #3b82f6;
+    font-size: 30px;
+    margin-right: 16px;
+    transition: transform 0.3s ease;
+}
+
+.faqQuestion .question {
+    color: #333;
+    font-size: 18px;
+    font-weight: 600;
+    margin-right: 16px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.faqItem[open] .faqQuestion .plus {
+    transform: rotate(45deg);
+}
+
+.faqAnswer {
+    color: #4b5563;
+    font-size: 16px;
+    padding-left: 51px;
+    line-height: 1.7;
+    margin-top: 16px;
+    transition: 0.4s ease-in-out;
+}
+
+/*ABOUT SECTION*/
+
+.aboutSection {
+    background-color: #f9fafb;
+}
+
+.aboutContent {
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 18px;
+    color: #374151;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    line-height: 1.7;
+}
+
+/*CTA SECTION*/
+
+.ctaSection {
+    background: linear-gradient(to right, #10b981, #0d9488);
+    color: #ffffff;
+}
+
+.ctaTitle {
+    font-size: 45px;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 29px;
+}
+
+.ctaDescription {
+    font-size: 22px;
+    margin-bottom: 48px;
+    opacity: 0.95;
+    max-width: 880px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ctaButton {
+    display: inline-block;
+    background-color: #ffffff;
+    color: #059669;
+    padding: 22px 45px;
+    border-radius: 9999px;
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease-in-out;
+    border-bottom: 5px solid #065f46;
+    text-decoration: none;
+}
+
+.ctaButton:hover {
+    background-color: #f0f4f8;
+    transform: scale(1.03);
+    border-bottom-color: #047857;
+}
+
+/*CONTACT SECTION*/
+
+.contactSection {
+    background-color: #ffffff;
+    max-width: 700px;
+}
+
+.contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contactForm input,
+.contactForm textarea {
+    width: 100%;
+    padding: 19px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    font-size: 18px;
+    transition: all 0.3s ease-in-out;
+    font-family: 'Inter', sans-serif;
+}
+
+.contactForm input:focus,
+.contactForm textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    border-color: #3b82f6;
+}
+
+.contactForm textarea {
+    height: 192px;
+    resize: vertical;
+}
+
+.contactForm button {
+    width: 100%;
+    background-color: #2563eb;
+    color: #ffffff;
+    padding: 19px;
+    border-radius: 12px;
+    font-size: 19px;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+
+.contactForm button:hover {
+    background-color: #1d4ed8;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.contactForm button:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.4), 0 0 0 4px rgba(59, 130, 246, 0.4);
+}
+
+/*FOOTER*/
+
+footer {
+    width: 100%;
+    background-color: white;
+    color: #fff;
+    text-align: center;
+    padding: 0;
+    position: relative;
+    bottom: 0;
+    left: 0;
+}
+
+footer #footerContainer {
+    min-height: 100vh;
+    background-color: #242424;
+    color: #fff;
+    box-shadow: 0px -4px 15px rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    padding: 20px;
+    transition: margin-left 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+@media (max-width: 769px) {
+    footer #footerContainer {
+        margin-left: 0;
+    }
+}
+
+footer #footerContainer .logoContainer {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+footer #footerContainer .logoContainer img {
+    width: 180px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+footer #footerContainer .logoContainer p {
+    font-weight: 100;
+    opacity: 0.8;
+    font-style: italic;
+    font-size: 14px;
+}
+
+footer #footerContainer .linksContainer ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+footer #footerContainer .linksContainer ul li a {
+    color: white;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+footer #footerContainer .linksContainer ul li a:hover {
+    color: rgb(195, 181, 181);
+}
+
+footer #footerContainer .socialsContainer {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+footer #footerContainer .socialsContainer a img {
+    width: 28px;
+    height: auto;
+    filter: brightness(0) invert(1);
+    transition: transform 0.2s;
+}
+
+footer #footerContainer .socialsContainer a img:hover {
+    transform: scale(1.1);
+}
+
+footer #footerContainer .contactUs {
+    text-align: center;
+    max-width: 400px;
+    margin: 0 auto;
+    margin-bottom: 220px;
+    padding: 10px 20px;
+    line-height: 1.8;
+    color: #ccc;
+    font-size: 14px;
+}
+
+footer #footerContainer .contactUs .contactTitle {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+footer #footerContainer .contactUs .contactSubtitle {
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 15px;
+    color: #bbb;
+}
+
+footer #footerContainer .contactUs p {
+    margin: 4px 0;
+}
+
+footer #footerContainer .contactUs strong {
+    color: #fff;
+}
+
+footer #footerContainer .rightsReserved {
+    border-top: 1px solid #555;
+    padding-top: 15px;
+    margin-top: 30px;
+    font-size: 12px;
+    color: #aaa;
+    text-align: center;
+    width: 100%;
+}

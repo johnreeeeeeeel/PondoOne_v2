@@ -1,0 +1,507 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/imgs/save-money.png" type="image/x-icon">
+    <link rel="stylesheet" href="../styles/client/style.css">
+    <title>PondoOne - My Plans</title>
+</head>
+<body>
+    <label> <!-- USE LABEL TO MAKE THE HAMBURGER WORK -->
+        <input class="toggleInput" type="checkbox">
+        <div class="toggleNav">
+            <span class="topLine common"></span>
+            <span class="middleLine common"></span>
+            <span class="bottomLine common"></span>
+        </div>
+        <div class="slideNav">
+            <div class="logoContainer">
+                <img src="../assets/imgs/logo.png" alt="logo">
+            </div>
+            <div class="navLinks">
+                <ul id="topNav">
+                    <li id="home"><a href="../client/home.html"><img src="../assets/imgs/home.png" alt="reload">Home</a></li>
+                    <li id="browsePlan"><a href="../client/browsePlan.html"><img src="../assets/imgs/list.png" alt="reload">Browse Plans</a></li>
+                    <li id="myPlan" class="active"><a href="../client/myPlan.html"><img src="../assets/imgs/list.png" alt="reload">My Plans</a></li>
+                </ul>
+                <ul id="bottomNav">
+                    <li id="myProfile"><a href="../client/myProfile.html"><img src="../assets/imgs/user.png" alt="error">My Profile</a></li>
+                    <li id="signout"><a href="#signoutPopupContainer"><img src="../assets/imgs/logout.png" alt="error">Signout</a></li>
+                </ul>
+            </div>
+        </div>
+    </label>
+    
+    <main>
+        <h1><img src="../assets/imgs/list(1).png" alt="error">MY PLANS</h1>
+        <div class="myPlanContainer">
+            <section class="myPlanContent">
+                <header class="myPlanHeader">
+                    <h2>1000 - Savings</h2>
+                    <p>Plan ID: PAL-2025-001</p>
+                </header>
+
+                <!-- PLAN OVERVIEW SECTION -->
+                
+                <section class="myPlanOverviewContainer">
+                    <h1 class="sectionTitle">Plan Overview</h1>
+                    <div class="myPlanOverviewGrid">
+                        <div class="myPlanOverviewCard chosenSlot">
+                            <span class="icon"><img src="../assets/imgs/rating.png" alt="reload"></span>
+                            <span class="label">Chosen Slot</span>
+                            <span class="value">3</span>
+                        </div>
+                        <div class="myPlanOverviewCard totalPayout">
+                            <span class="icon"><img src="../assets/imgs/money.png" alt="reload"></span>
+                            <span class="label">Total Payout</span>
+                            <span class="value">&#8369; 12,000</span>
+                        </div>
+                        <div class="myPlanOverviewCard payoutDate">
+                            <span class="icon"><img src="../assets/imgs/payroll.png" alt="reload"></span>
+                            <span class="label">Payout Date</span>
+                            <span class="value">June 3, 2025</span>
+                        </div>
+                        <div class="myPlanOverviewCard joinedDate">
+                            <span class="icon"><img src="../assets/imgs/calendar.png" alt="reload"></span>
+                            <span class="label">Joined Date</span>
+                            <span class="value">May 3, 2025</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="myContributionStatusContainer">
+                    <h1 class="sectionTitle">My Contribution Status</h1>
+                    <div class="myContributionStatusGrid">
+                        <div class="myContributionStatusCard contributionAmount">
+                            <span class="label">Contribution Amount</span>
+                            <span class="value">&#8369; 1,000 (Monthly)</span>
+                        </div>
+                        <div class="myContributionStatusCard amountRemaining">
+                            <span class="label">Amount Remaining</span>
+                            <span class="value">PHP 6,000</span>
+                        </div>
+                        <div class="myContributionStatusCard contributionLeft">
+                            <span class="label">Contribution Left</span>
+                            <span class="value">6 out of 12</span>
+                        </div>
+                    </div>
+
+                    <button popovertarget="paymentMethodModal" class="payNowBtn">Make Payment Now</button>
+                    
+                    <div id="paymentMethodModal" popover class="paymentMethodModal">
+                        <div class="modalHeader">
+                            <h2 class="modalTitle">Choose a payment option</h2>
+                            <button class="modalCloseButton" popovertarget="paymentMethodModal" popovertargetaction="hide">&times;</button>
+                        </div>
+                        <p class="modalDescription">Select your preferred e-wallet or bank transfer option to complete your transaction.</p>
+
+                        <ul class="paymentOptionsList">
+                            <li>
+                                <button class="paymentOptionItem" popovertarget="gcashDetailsModal">
+                                    <div class="paymentLogoContainer gcashLogo">
+                                        <div class="paymentLogoContainer">
+                                            <img src="../assets/imgs/gcash-logo.jpeg" alt="reload">
+                                        </div>
+                                    </div>
+                                    <h4 class="paymentOptionName">GCash</h4>
+                                    <span class="arrowIcon">&gt;</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="paymentOptionItem" popovertarget="gcashDetailsModal">
+                                    <div class="paymentLogoContainer mayaLogo">
+                                        <div class="paymentLogoContainer">
+                                            <img src="../assets/imgs/maya-logo.jpeg" alt="reload">
+                                        </div>
+                                    </div>
+                                    <h4 class="paymentOptionName">Maya</h4>
+                                    <span class="arrowIcon">&gt;</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="paymentOptionItem" popovertarget="gcashDetailsModal">
+                                    <div class="paymentLogoContainer bdoLogo">
+                                        <div class="paymentLogoContainer">
+                                            <img src="../assets/imgs/bdo-logo.png" alt="reload">
+                                        </div>
+                                    </div>
+                                    <h4 class="paymentOptionName">BDO Unibank</h4>
+                                    <span class="arrowIcon">&gt;</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="paymentOptionItem" popovertarget="gcashDetailsModal">
+                                    <div class="paymentLogoContainer bpiLogo">
+                                        <div class="paymentLogoContainer">
+                                            <img src="../assets/imgs/bpi-logo.jpeg" alt="reload">
+                                        </div>
+                                    </div>
+                                    <h4 class="paymentOptionName">BPI</h4>
+                                    <span class="arrowIcon">&gt;</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="paymentOptionItem" popovertarget="gcashDetailsModal">
+                                    <div class="paymentLogoContainer landbankLogo">
+                                        <div class="paymentLogoContainer">
+                                            <img src="../assets/imgs/landbank-logo.png" alt="reload">
+                                        </div>
+                                    </div>
+                                    <h4 class="paymentOptionName">Landbank</h4>
+                                    <span class="arrowIcon">&gt;</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="gcashDetailsModal" popover class="gcashDetailsModal">
+                        <div class="modalHeader">
+                            <h3 class="modalTitle">GCash Payment</h3>
+                            <button class="modalCloseButton" popovertarget="gcashDetailsModal" popovertargetaction="hide">&times;</button>
+                        </div>
+                        <p class="modalDescription">Review your payment details before proceeding.</p>
+
+                        <div class="paymentSummaryBox">
+                            <p class="summaryLabel">Amount to Pay:</p>
+                            <p class="summaryAmount">&#8369; 1,000.00</p>
+                            <p class="summaryFeeTotal">Transaction Fee: <span>&#8369; 25.00</span></p>
+                            <p class="summaryFeeTotal">Total: <span>&#8369; 1,025.00</span></p>
+                        </div>
+
+                        <button class="confirmPaymentButton" popovertarget="gcashConfirmationModal">
+                            Pay PHP 1,000.00
+                        </button>
+                    </div>
+
+                    <div id="gcashConfirmationModal" popover class="gcashConfirmationModal">
+                        <div class="modalHeader">
+                            <h3 class="modalTitle">Complete Payment Securely</h3>
+                            <button class="modalCloseButton" popovertarget="gcashConfirmationModal" popovertargetaction="hide">&times;</button>
+                        </div>
+                        <p class="modalDescription">Securely complete your payment with your GCash app.</p>
+
+                        <div class="confirmationModalContent">
+                            <a href="#" class="openAppButton">
+                                Open in GCash App
+                            </a>
+                            <p class="orSeparator">- OR -</p>
+                            <p class="scanQrPrompt">Login to GCash and scan this QR code:</p>
+                            <div class="qrCodeDisplay">
+                                <img src="../assets/imgs/qr-sample.jpg" alt="QR CODE">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="planSchedules">
+                    <a href="#contributionModal" class="contributionScheduleModalBtn">View Contribution Schedule</a>
+                    <a href="#payoutModal" class="payoutScheduleModalBtn">View Payout Schedule</a>
+
+                    <!-- CONTRIBUTION SCHEDULE MODAL -->
+
+                    <div id="contributionModal" class="planScheduleModal">
+                        <div class="planScheduleModalContent">
+                            <a href="#" class="close">×</a>
+                            <h2>Contribution Schedule</h2>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th class="thTurn">TURN</th>
+                                        <th class="thDate">DATE</th>
+                                        <th class="thAmount">AMOUNT</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">1</td>
+                                        <td class="tdDate">May 30, 2025</td>
+                                        <td class="tdAmount">₱1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">2</td>
+                                        <td class="tdDate">Jun 30, 2025</td>
+                                        <td class="tdAmount">₱1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">3</td>
+                                        <td class="tdDate">Jul 30, 2025</td>
+                                        <td class="tdAmount">₱1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">4</td>
+                                        <td class="tdDate">Aug 30, 2025</td>
+                                        <td class="tdAmount">₱1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">5</td>
+                                        <td class="tdDate">Sep 30, 2025</td>
+                                        <td class="tdAmount">₱1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">6</td>
+                                        <td class="tdDate">Oct 30, 2025</td>
+                                        <td class="tdAmount">₱1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">7</td>
+                                        <td class="tdDate">Nov 30, 2025</td>
+                                        <td class="tdAmount">₱1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">8</td>
+                                        <td class="tdDate">Dec 30, 2025</td>
+                                        <td class="tdAmount">₱1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">9</td>
+                                        <td class="tdDate">Jan 30, 2026</td>
+                                        <td class="tdAmount">₱1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">10</td>
+                                        <td class="tdDate">Feb 28, 2026</td>
+                                        <td class="tdAmount">₱1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">11</td>
+                                        <td class="tdDate">Mar 30, 2026</td>
+                                        <td class="tdAmount">₱1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">12</td>
+                                        <td class="tdDate">Apr 30, 2026</td>
+                                        <td class="tdAmount">₱1,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- PAYOUT SCHEDULE MODAL -->
+                    <div id="payoutModal" class="planScheduleModal">
+                        <div class="planScheduleModalContent">
+                            <a href="#" class="close">×</a>
+                            <h2>Payout Schedule</h2>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th class="thTurn">TURN</th>
+                                        <th class="thDate">DATE</th>
+                                        <th class="thAmount">AMOUNT</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">1</td>
+                                        <td class="tdDate">Jun 15, 2025</td>
+                                        <td class="tdAmount">₱12,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">2</td>
+                                        <td class="tdDate">Jul 15, 2025</td>
+                                        <td class="tdAmount">₱12,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">3</td>
+                                        <td class="tdDate">Aug 15, 2025</td>
+                                        <td class="tdAmount">₱12,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">4</td>
+                                        <td class="tdDate">Sep 15, 2025</td>
+                                        <td class="tdAmount">₱12,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">5</td>
+                                        <td class="tdDate">Oct 15, 2025</td>
+                                        <td class="tdAmount">₱12,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">6</td>
+                                        <td class="tdDate">Nov 15, 2025</td>
+                                        <td class="tdAmount">₱12,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">7</td>
+                                        <td class="tdDate">Dec 15, 2025</td>
+                                        <td class="tdAmount">₱12,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">8</td>
+                                        <td class="tdDate">Jan 15, 2026</td>
+                                        <td class="tdAmount">₱12,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">9</td>
+                                        <td class="tdDate">Feb 15, 2026</td>
+                                        <td class="tdAmount">₱12,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">10</td>
+                                        <td class="tdDate">Mar 15, 2026</td>
+                                        <td class="tdAmount">₱12,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">11</td>
+                                        <td class="tdDate">Apr 15, 2026</td>
+                                        <td class="tdAmount">₱12,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3"><hr></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tdTurn">12</td>
+                                        <td class="tdDate">May 15, 2026</td>
+                                        <td class="tdAmount">₱12,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="remarksContainer">
+                    <div class="messageContent">
+                        <h2>Description</h2>
+                        <p>
+                            This is a description for this plan. Pay your contribution on time. Respect the time slot assigned to you. Do not occupy a slot without proper booking. Keep the area clean after use. Report any damage or issue immediately. Only registered members can reserve a slot. Repeated violations may lead to suspension.
+                        </p>
+
+                    </div>
+                    <div class="rules-regulationCOntent">
+                        <h2>Rules and Regulation</h2>
+                        <p>
+                            Pay your contribution on time. Respect the time slot assigned to you. Do not occupy a slot without proper booking. Keep the area clean after use. Report any damage or issue immediately. Only registered members can reserve a slot. Repeated violations may lead to suspension.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="planActionBtn">
+                    <button class="viewAllBtn">View All Members</button>
+                    <button class="inviteBtn">Invite Friends</button>
+                    <button class="leavePlanBtn">Leave Plan</button>
+                    <button class="contactAdminBtn">Contact Admin</button>
+                </section>
+            </section>
+        </div>
+    </main>
+
+    <div id="signoutPopupContainer">
+        <div id="signoutPopupContent">
+            <h2><img src="../assets/imgs/delete_colored.png" alt="reload">Signout?</h2>
+            <p>Are you sure you want to signout?</p>
+            <center>
+            <a href="#" id="cancelSignoutBtn">Cancel</a>
+            <a href="#" id="confirmSignoutBtn">Signout</a>
+            </center>
+        </div>
+    </div>
+
+    <footer>
+        <div id="footerContainer">
+            <div class="logoContainer">
+                <img src="../assets/imgs/logo.png" alt="reload">
+                <p>Your Trusted Online Paluwagan Website</p>
+            </div>
+            <div class="linksContainer">
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Help</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Rules & Regulations</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="socialsContainer">
+                <a href="#"><img src="../assets/imgs/socials/facebook.png" alt="reload"></a>
+                <a href="#"><img src="../assets/imgs/socials/twitter.png" alt="reload"></a>
+                <a href="#"><img src="../assets/imgs/socials/instagram.png" alt="reload"></a>
+                <a href="#"><img src="../assets/imgs/socials/youtube.png" alt="reload"></a>
+                <a href="#"><img src="../assets/imgs/socials/tiktok.png" alt="reload"></a>
+            </div>
+            <div class="contactUs">
+                <p class="contactTitle">Contact Us</p>
+                <p class="contactSubtitle">Have questions? Reach out to us!</p>
+                <p>Email: <a style="color: rgb(180, 100, 255); text-decoration: none; cursor: pointer;" href="#">admin.pondoone@gmail.com</a></p>
+                <p>Smart: 09659338194</p>
+                <p>Globe: 09331240123</p>
+            </div>
+            <div class="rightsReserved">
+                <p>&copy; 2025 PondoOne. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

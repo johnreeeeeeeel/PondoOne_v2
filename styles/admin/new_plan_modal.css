@@ -1,0 +1,242 @@
+* {
+    font-family: 'Poppins', sans-serif;
+}
+
+.modalBackdrop {
+    display: none;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+}
+
+.modalBackdrop.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal {
+    background: #1f2227;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+    color: #e1e1e1;
+    max-width: 90%;
+    width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    position: relative;
+    padding: 25px 30px;
+    transform: scale(0.95);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.modal h2 {
+    font-size: 24px;
+    color: #28a745;
+}
+
+.modalBackdrop.show .modal {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.modal::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    cursor: pointer;
+    font-size: 28px;
+    color: #fff;
+    background: transparent;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.close:hover {
+    background-color: #444;
+}
+
+form {
+    display: block;
+    width: 100%;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    width: 100%;
+}
+
+.formGroup label {
+    font-weight: 600;
+    color: #bbb;
+    margin-left: 4px;
+}
+
+.formGroup input,
+.formGroup select {
+    padding: 12px 14px;
+    background: #2e3138;
+    border: none;
+    border-radius: 7px;
+    color: #ddd;
+    font-size: 1em;
+    width: 100%;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+    background-color: #3e4250;
+    outline: none;
+}
+
+textarea {
+    padding: 12px 14px;
+    background: #2e3138;
+    border: none;
+    border-radius: 7px;
+    color: #ddd;
+    font-size: 1em;
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 100px;
+    transition: background-color 0.2s ease;
+}
+
+textarea:focus {
+    background-color: #3e4250;
+    outline: none;
+}
+
+.formGroup select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-size: 1em;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+.dateFlex {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.dateFlex>div {
+    display: flex;
+    flex-direction: column;
+    min-width: none;
+}
+
+.dateFlex label {
+    font-size: 12px;
+    color: #bbb;
+    margin-bottom: 4px;
+}
+
+.schedulesContainer {
+    display: flex;
+    gap: 28px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.scheduleGroup {
+    flex: 1 1 48%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btnGreen {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    width: 100%; 
+}
+
+.btnGreen:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.formMessage {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.formMessage.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.formMessage.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.warning {
+    color: red;
+    font-size: 12px;
+    display: inline;
+}

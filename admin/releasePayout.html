@@ -1,0 +1,354 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="../assets/imgs/save-money.png" type="image/x-icon">
+    <link rel="stylesheet" href="../styles/admin/style.css">
+    <title>PondoOne - Admin Dashboard</title>
+</head>
+<body>
+    <label> <!-- USE LABEL TO MAKE THE HAMBURGER WORK -->
+        <input class="toggleInput" type="checkbox">
+        <div class="toggleNav">
+            <span class="topLine common"></span>
+            <span class="middleLine common"></span>
+            <span class="bottomLine common"></span>
+        </div>
+        <div class="slideNav">
+            <div class="logoContainer">
+                <img src="../assets/imgs/logo.png" alt="logo">
+            </div>
+            <div class="navLinks">
+                <ul id="topNav">
+                    <li id="dashboard"><a href="../admin/dashboard.html"><img src="../assets/imgs/dashboard.png" alt="reload">Dashboard</a></li>
+                    <li id="clientLists"><a href="../admin/clientLists.html"><img src="../assets/imgs/clients.png" alt="reload">Client Lists</a></li>
+                    <li id="paluwaganPlans"><a href="../admin/paluwaganPlan.html"><img src="../assets/imgs/list.png" alt="reload">Paluwagan Plans</a></li>
+                    <li id="releasePayout" class="active"><a href="../admin/releasePayout.html"><img src="../assets/imgs/wallet.png" alt="reload">Release Payout</a></li>
+                </ul>
+                <ul id="bottomNav">
+                    <li id="newPlan"><a href="#newPlanModal"><img src="../assets/imgs/add.png" alt="error">New Plan</a></li>
+                    <li id="signout"><a href="#signoutPopupContainer"><img src="../assets/imgs/logout.png" alt="error">Signout</a></li>
+                </ul>
+            </div>
+        </div>
+    </label>
+    <main>
+        <h1 class="pageTitle"><img src="../assets/imgs/salary.png " alt="error">RELEASE PAYOUT</h1>
+        <section class="formCard">
+            <div class="cardHeaderSection">
+                <p>Confirm Paluwagan Payout</p>
+            </div>
+            <div class="cardContent">
+                <form id="payoutForm" action="#" method="POST">
+
+                    <!-- Plan Selection -->
+
+                    <div class="formGroup">
+                        <select id="planSelect" name="planId" class="formSelect" required>
+                            <option value="">Select Paluwagan Plan</option>
+                            <option value="PAL-2025-001">1000 - Savings Plan</option>
+                            <option value="PAL-2025-002">Quick Boost Fund Plan</option>
+                            <option value="PAL-2025-003">Emergency Cash Plan</option>
+                            <option value="PAL-2025-004">Holiday Savings</option>
+                        </select>
+                    </div>
+
+                    <!-- Recipient Selection -->
+
+                    <div class="formGroup">
+                        <select id="recipientSelect" name="recipientId" class="formSelect" required>
+                            <option value="">Select Recipient</option>
+                            <option value="Maria Santos">Maria Santos</option>
+                            <option value="Pedro Reyes">Pedro Reyes</option>
+                            <option value="Ana Lim">Ana Lim</option>
+                            <option value="Jose Garcia">Jose Garcia</option>
+                            <option value="Sofia Cruz">Sofia Cruz</option>
+                            <option value="David Tan">David Tan</option>
+                            <option value="Isabel Lim">Isabel Lim</option>
+                            <option value="Carlos Mendoza">Carlos Mendoza</option>
+                            <option value="Elena Torres">Elena Torres</option>
+                            <option value="Mark Johnson">Mark Johnson</option>
+                            <option value="Sarah Davis">Sarah Davis</option>
+                            <option value="Colet">Colet</option>
+                            <option value="Maloi">Maloi</option>
+                            <option value="Gwen">Gwen</option>
+                            <option value="Stacey">Stacey</option>
+                            <option value="Sheena">Sheena</option>
+                        </select>
+                    </div>
+
+                    <!-- Summary Card -->
+
+                    <div class="recipientSummaryCard">
+                        <h3 class="summaryAmountTitle">Amount to Release</h3>
+                        <p class="summaryAmountValue">&#8369;3,000.00</p>
+
+                        <p class="summaryDetailItem"><strong>Plan Status:</strong> 4/12 Contribution Paid</p>
+                        <p class="summaryDetailItem"><strong>Releasing Date:</strong> May 27, 2025</p>
+                        <p class="summaryDetailItem"><strong>Status:</strong> 
+                            <span class="statusNotEligible">Not Eligible for Release</span>
+                        </p>
+                    </div>
+
+                    <!-- GCash Section -->
+
+                    <div class="gcashSection">
+                        <div class="gcashHeader">
+                            <img src="../assets/imgs/gcash.png" alt="Gcash">
+                        </div>
+
+                        <p class="gcashAmountLabel">Amount to Release</p>
+                        <div class="gcashAmountDisplay">&#8369;3,000.00</div>
+
+                        <input type="text" id="gcashAccountName" name="gcashAccountName" class="formInput" placeholder="Recipient Name" required>
+
+                        <input type="tel" id="gcashAccountNumber" name="gcashAccountNumber" class="formInput" placeholder="GCash Number" pattern="[0-9]{11}" title="GCash number must be 11 digits" required>
+
+                        <button type="submit" class="gcashSendButton">Send Payout via GCash</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div id="newPlanModal" class="newPlanModal">
+        <div class="newPlanModalContent">
+            <a href="#" class="close">&times;</a>
+            <h2>CREATE NEW PLAN</h2>
+            <form>
+                <div class="formGroup">
+                    <label for="planName">Plan Name:</label>
+                    <input type="text" id="planName" name="planName" placeholder="e.g., Monthly Savings" required>
+                </div>
+                <div class="formGroup">
+                    <label for="contributionAmount">Contribution Amount:</label>
+                    <input type="number" id="contributionAmount" name="contributionAmount" min="0" step="any" placeholder="e.g., 1000" required>
+                </div>
+                <div class="formGroup">
+                    <label for="contributionFrequency">Contribution Frequency:</label>
+                    <select id="contributionFrequency" name="contributionFrequency" required>
+                        <option value="">Select Frequency</option>
+                        <option value="weekly">Weekly</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="bi-monthly">Bi-Monthly</option>
+                    </select>
+                </div>
+                <div class="formGroup">
+                    <label for="numberOfSlots">Number of Slots:</label>
+                    <input type="number" id="numberOfSlots" name="numberOfSlots" min="1" placeholder="e.g., 10" required>
+                </div>
+
+                <h3>Contribution Schedules</h3>
+                <div id="contributionSchedules">
+                    <div class="formGroup">
+                        <label for="contributionSchedule1">1st Contribution:</label>
+                        <input type="date" id="contributionSchedule1" name="contributionSchedule1" required>
+                    </div>
+                    <div class="formGroup">
+                        <label for="contributionSchedule2">2nd Contribution:</label>
+                        <input type="date" id="contributionSchedule2" name="contributionSchedule2">
+                    </div>
+                    <div class="formGroup">
+                        <label for="contributionSchedule3">3rd Contribution:</label>
+                        <input type="date" id="contributionSchedule3" name="contributionSchedule3">
+                    </div>
+                    <div class="formGroup">
+                        <label for="contributionSchedule4">4th Contribution:</label>
+                        <input type="date" id="contributionSchedule4" name="contributionSchedule4">
+                    </div>
+                    <div class="formGroup">
+                        <label for="contributionSchedule5">5th Contribution:</label>
+                        <input type="date" id="contributionSchedule5" name="contributionSchedule5">
+                    </div>
+                    <div class="formGroup">
+                        <label for="contributionSchedule6">6th Contribution:</label>
+                        <input type="date" id="contributionSchedule6" name="contributionSchedule6">
+                    </div>
+                    <div class="formGroup">
+                        <label for="contributionSchedule7">7th Contribution:</label>
+                        <input type="date" id="contributionSchedule7" name="contributionSchedule7">
+                    </div>
+                    <div class="formGroup">
+                        <label for="contributionSchedule8">8th Contribution:</label>
+                        <input type="date" id="contributionSchedule8" name="contributionSchedule8">
+                    </div>
+                    <div class="formGroup">
+                        <label for="contributionSchedule9">9th Contribution:</label>
+                        <input type="date" id="contributionSchedule9" name="contributionSchedule9">
+                    </div>
+                    <div class="formGroup">
+                        <label for="contributionSchedule10">10th Contribution:</label>
+                        <input type="date" id="contributionSchedule10" name="contributionSchedule10">
+                    </div>
+                    <div class="formGroup">
+                        <label for="contributionSchedule11">11th Contribution:</label>
+                        <input type="date" id="contributionSchedule11" name="contributionSchedule11">
+                    </div>
+                    <div class="formGroup">
+                        <label for="contributionSchedule12">12th Contribution:</label>
+                        <input type="date" id="contributionSchedule12" name="contributionSchedule12">
+                    </div>
+                </div>
+
+                <h3>Contribution Method:</h3>
+                <h3>BDO:</h3>
+                <div class="formGroup">
+                    <label for="bdo">Account Name:</label>
+                    <input type="text" name="bdo" id="bdo">
+                    <label for="bdo">Account Number:</label>
+                    <input type="text" name="bdo" id="bdo">
+                </div>
+
+                <h3>BPI:</h3>
+                <div class="formGroup">
+                    <label for="bpi">Account Name:</label>
+                    <input type="text" name="bpi" id="bpi">
+                    <label for="bpi">Account Number:</label>
+                    <input type="text" name="bpi" id="bpi">
+                </div>
+                
+                <h3>LANDBANK:</h3>
+                <div class="formGroup">
+                    <label for="landbank">Account Name:</label>
+                    <input type="text" name="landbank" id="landbank">
+                    <label for="landbank">Account Number:</label>
+                    <input type="text" name="landbank" id="landbank">
+                </div>
+
+                <h3>GCASH:</h3>
+                <div class="formGroup">
+                    <label for="gcash">Account Name:</label>
+                    <input type="text" name="gcash" id="gcash">
+                    <label for="gcash">Account Number:</label>
+                    <input type="text" name="gcash" id="gcash">
+                </div>
+
+                <h3>MAYA:</h3>
+                <div class="formGroup">
+                    <label for="maya">Account Name:</label>
+                    <input type="text" name="maya" id="maya">
+                    <label for="maya">Account Number:</label>
+                    <input type="text" name="maya" id="maya">
+                </div>
+
+                <h3>Payout Schedules</h3>
+                <div id="payoutSchedules">
+                    <div class="formGroup">
+                        <label for="payoutSchedule1">1st Slot Payout:</label>
+                        <input type="date" id="payoutSchedule1" name="payoutSchedule1">
+                    </div>
+                    <div class="formGroup">
+                        <label for="payoutSchedule2">2nd Slot Payout:</label>
+                        <input type="date" id="payoutSchedule2" name="payoutSchedule2">
+                    </div>
+                    <div class="formGroup">
+                        <label for="payoutSchedule3">3rd Slot Payout:</label>
+                        <input type="date" id="payoutSchedule3" name="payoutSchedule3">
+                    </div>
+                    <div class="formGroup">
+                        <label for="payoutSchedule4">4th Slot Payout:</label>
+                        <input type="date" id="payoutSchedule4" name="payoutSchedule4">
+                    </div>
+                    <div class="formGroup">
+                        <label for="payoutSchedule5">5th Slot Payout:</label>
+                        <input type="date" id="payoutSchedule5" name="payoutSchedule5">
+                    </div>
+                    <div class="formGroup">
+                        <label for="payoutSchedule6">6th Slot Payout:</label>
+                        <input type="date" id="payoutSchedule6" name="payoutSchedule6">
+                    </div>
+                    <div class="formGroup">
+                        <label for="payoutSchedule7">7th Slot Payout:</label>
+                        <input type="date" id="payoutSchedule7" name="payoutSchedule7">
+                    </div>
+                    <div class="formGroup">
+                        <label for="payoutSchedule8">8th Slot Payout:</label>
+                        <input type="date" id="payoutSchedule8" name="payoutSchedule8">
+                    </div>
+                    <div class="formGroup">
+                        <label for="payoutSchedule9">9th Slot Payout:</label>
+                        <input type="date" id="payoutSchedule9" name="payoutSchedule9">
+                    </div>
+                    <div class="formGroup">
+                        <label for="payoutSchedule10">10th Slot Payout:</label>
+                        <input type="date" id="payoutSchedule10" name="payoutSchedule10">
+                    </div>
+                    <div class="formGroup">
+                        <label for="payoutSchedule11">11th Slot Payout:</label>
+                        <input type="date" id="payoutSchedule11" name="payoutSchedule11">
+                    </div>
+                    <div class="formGroup">
+                        <label for="payoutSchedule12">12th Slot Payout:</label>
+                        <input type="date" id="payoutSchedule12" name="payoutSchedule12">
+                    </div>
+                </div>
+
+                <div class="formGroup">
+                    <label for="payoutAmount">Payout Amount:</label>
+                    <input type="number" id="payoutAmount" name="payoutAmount" min="0" step="any" placeholder="e.g., 12000" required>
+                </div>
+                
+                <div class="formGroup">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Enter any additional messages for the plan members."></textarea>
+                </div>
+
+                <div class="formGroup">
+                    <label for="rulesAndRegulations">Rules and Regulations:</label>
+                    <textarea id="rulesAndRegulations" name="rulesAndRegulations" rows="6" placeholder="Outline the rules and regulations for this plan."></textarea>
+                </div>
+                <button type="submit">Create Plan</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="signoutPopupContainer">
+        <div id="signoutPopupContent">
+            <h2><img src="../assets/imgs/delete_colored.png" alt="reload">Signout?</h2>
+            <p>Are you sure you want to signout?</p>
+            <center>
+            <a href="#" id="cancelSignoutBtn">Cancel</a>
+            <a href="#" id="confirmSignoutBtn">Signout</a>
+            </center>
+        </div>
+    </div>
+
+    <footer>
+        <div id="footerContainer">
+            <div class="logoContainer">
+                <img src="../assets/imgs/logo.png" alt="reload">
+                <p>Your Trusted Online Paluwagan Website</p>
+            </div>
+            <div class="linksContainer">
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Help</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Rules & Regulations</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="socialsContainer">
+                <a href="#"><img src="../assets/imgs/socials/facebook.png" alt="reload"></a>
+                <a href="#"><img src="../assets/imgs/socials/twitter.png" alt="reload"></a>
+                <a href="#"><img src="../assets/imgs/socials/instagram.png" alt="reload"></a>
+                <a href="#"><img src="../assets/imgs/socials/youtube.png" alt="reload"></a>
+                <a href="#"><img src="../assets/imgs/socials/tiktok.png" alt="reload"></a>
+            </div>
+            <div class="contactUs">
+                <p class="contactTitle">Contact Us</p>
+                <p class="contactSubtitle">Have questions? Reach out to us!</p>
+                <p>Email: <a style="color: rgb(180, 100, 255); text-decoration: none; cursor: pointer;" href="#">admin.pondoone@gmail.com</a></p>
+                <p>Smart: 09659338194</p>
+                <p>Globe: 09331240123</p>
+            </div>
+            <div class="rightsReserved">
+                <p>&copy; 2025 PondoOne. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
